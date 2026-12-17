@@ -1,0 +1,325 @@
+---
+// İyi huylu prostat büyümesi (BPH). Old address: /prostat/prostat-2/ (301 in public/_redirects).
+// Medical content comes from the old page, edited for plain Turkish. Brand names of medicines and
+// supplements were removed (health advertising regulation). Parts that were not on the old page are
+// listed in docs/PLAN.md §11 and wait for Dr. Budak's approval.
+import HastalikLayout from '../../layouts/HastalikLayout.astro';
+
+const PATH = '/prostat/bph-iyi-huylu-prostat-buyumesi/';
+
+const toc = [
+  { id: 'nedir', label: 'BPH nedir?' },
+  { id: 'neden', label: 'Neden olur?' },
+  { id: 'kimlerde', label: 'Kimlerde görülür?' },
+  { id: 'belirtiler', label: 'Belirtiler' },
+  { id: 'acil', label: 'Beklemeden başvurun' },
+  { id: 'tani', label: 'Tanı' },
+  { id: 'tedavi', label: 'Tedavi seçenekleri' },
+  { id: 'ameliyat', label: 'Ameliyat yöntemleri' },
+  { id: 'sss', label: 'Sık sorulanlar' },
+];
+
+const faq = [
+  {
+    q: 'BPH kansere dönüşür mü?',
+    a: 'BPH ile prostat kanseri birbirinden kaynaklanmayan iki ayrı hastalıktır. Ancak ikisi aynı kişide birlikte bulunabilir. Bu yüzden idrar şikâyetleriniz olduğunda muayene olmanız önemlidir.',
+  },
+  {
+    q: 'Prostatım büyük, ameliyat olmam gerekir mi?',
+    a: 'Her zaman değil. Prostat yalnızca büyüdüğü için tedavi edilmez. Şikâyetiniz yoksa düzenli kontrol yeterli olabilir. Şikâyetleriniz günlük yaşamınızı etkiliyorsa ilaç tedavisi ya da ameliyat seçenekleri birlikte değerlendirilir.',
+  },
+  {
+    q: 'TUR-P ameliyatında kesi yapılır mı?',
+    a: 'Hayır. Ameliyat idrar kanalından girilerek yapılır; karında kesi ve dikiş olmaz. Mesaneye takılan idrar sondası genellikle 2 gün içinde çıkarılır.',
+  },
+  {
+    q: 'Bitkisel ürünler prostat büyümesine iyi gelir mi?',
+    a: 'Etkileri yeterli klinik çalışmayla gösterilmemiştir ve Amerikan Üroloji Derneği (AUA) kılavuzu bu ürünleri BPH tedavisinde şu an önermemektedir. Kullanmak istiyorsanız muayenede mutlaka belirtin.',
+  },
+];
+
+const related = [
+  { href: '/#erken-tani', title: 'Prostat kanserinde erken tanı', text: 'PSA testi ve muayeneyle erken tanı.' },
+  { href: '/#muayene', title: 'Muayeneye gelirken', text: 'Yanınızda getirmeniz gerekenler ve muayenenin adımları.' },
+  { href: '/#hastaliklar', title: 'Tüm tedavi alanları', text: 'Şikâyetinize göre ilgili hastalık sayfası.' },
+];
+
+const check = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>';
+const more = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>';
+---
+<HastalikLayout
+  title="İyi Huylu Prostat Büyümesi (BPH): Belirtiler ve Tedavi | Op. Dr. Tayfun Budak"
+  description="Prostat büyümesi (BPH) nedir, hangi belirtilerle kendini gösterir, ne zaman tedavi gerekir? Bekle-gör, ilaç ve ameliyat seçenekleri sade bir dille."
+  path={PATH}
+  eyebrow="Prostat hastalıkları"
+  h1="İyi huylu prostat büyümesi (BPH)"
+  lead="Halk arasında “prostat büyümesi” denen bu durum, 50 yaşın üzerindeki her iki erkekten birinde görülür. Her büyüme tedavi gerektirmez. Şikâyetleriniz yaşamınızı etkiliyorsa size uygun yolu birlikte seçeriz."
+  updated="Aralık 2026"
+  updatedIso="2026-12-17"
+  readMinutes={7}
+  crumbs={[
+    { href: '/', label: 'Ana sayfa' },
+    { href: '/#hastaliklar', label: 'Tedavi alanları' },
+    { label: 'Prostat büyümesi (BPH)' },
+  ]}
+  toc={toc}
+  related={related}
+  condition={{ name: 'Benign prostat hiperplazisi', alternateName: ['BPH', 'İyi huylu prostat büyümesi', 'Prostat büyümesi'] }}
+  faq={faq}
+>
+  <Fragment slot="ozet">
+    <h2 id="hp-ozet-t">
+      <span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg></span>
+      Kısaca BPH
+    </h2>
+    <ul>
+      <li>Prostatın <b>kanserli olmayan, iyi huylu</b> büyümesidir. Prostat kanserinden ayrı bir hastalıktır.</li>
+      <li>Yaşla birlikte sıklaşır: <b>50 yaş üzerinde %50</b>, 80 yaş üzerinde %90 oranında görülür.</li>
+      <li>En sık belirtiler: <b>sık idrara çıkma, gece idrara kalkma, zayıf idrar akımı.</b></li>
+      <li>Seçenekler: <b>düzenli izlem, ilaç ve gerektiğinde ameliyat.</b> Hangisinin uygun olduğu muayenede belirlenir.</li>
+    </ul>
+  </Fragment>
+
+  <section id="nedir" aria-labelledby="nedir-t">
+    <h2 id="nedir-t">BPH nedir?</h2>
+    <p>Prostat, mesanenin hemen altında yer alan ve idrar kanalını (üretra) bir yüzük gibi saran bir bezdir. Halk arasında “prostat büyümesi” denen durumun tıptaki adı <b>benign prostat hiperplazisi</b>, kısaca <abbr title="Benign prostat hiperplazisi">BPH</abbr>’dir. BPH, prostatın kanserli olmayan, iyi huylu büyümesidir.</p>
+    <p>40’lı yaşların ortasından itibaren prostatın, idrar kanalını çevreleyen orta bölümündeki hücreler normalden hızlı çoğalmaya başlar. Bu büyüme yaşam boyunca, kişiden kişiye değişen bir hızla sürer. Büyüyen doku idrar kanalına, mesanenin içine ya da prostatın hemen arkasındaki rektuma (kalın bağırsağın son bölümü) doğru gelişebilir.</p>
+    <figure class="hp-fig">
+      <img src="/img/bph-normal-ve-buyumus-prostat.webp" width="582" height="466" loading="lazy" alt="Çizim: Solda normal prostat ve açık idrar kanalı, sağda idrar kanalını daraltan büyümüş prostat." />
+      <figcaption>Solda normal prostat, sağda idrar kanalını daraltan büyümüş prostat.</figcaption>
+    </figure>
+    <div class="hp-note" role="note">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg>
+      <p><b>BPH ve prostat kanseri:</b> Birbirinden kaynaklanmayan iki ayrı hastalıktır. Ancak ikisi aynı kişide birlikte bulunabilir.</p>
+    </div>
+    <h3>Büyüme ilerlerse ne olur?</h3>
+    <p>Büyüyen prostat, mesanenin çıkışını (mesane boynu) daraltarak idrarın akışını zorlaştırır. Uzun süren tıkanıklık zamanla mesane duvarında kalınlaşmaya (trabekülasyon), mesane duvarında küçük cep ve keseciklere (selül, divertikül) ve mesane taşına yol açabilir.</p>
+    <p>Mesane tam boşalamadığında, idrarı böbreklerden mesaneye taşıyan kanallar (üreterler) ve böbrekler genişleyebilir, böbrek dokusu zarar görebilir.</p>
+  </section>
+
+  <section id="neden" aria-labelledby="neden-t">
+    <h2 id="neden-t">BPH neden olur?</h2>
+    <p>Kesin nedeni bilinmiyor. Yaşlanmayla birlikte testosteron ve östrojen hormonlarının düzeyinde görülen değişikliklerin rol oynadığı düşünülüyor.</p>
+    <p>Beslenme alışkanlıkları, ırk, cinsel yaşam, yaşam biçimi, meslek, sigara ve daha önce geçirilmiş vazektomi (erkeklerde kısırlaştırma ameliyatı) gibi etkenler de araştırıldı. Ancak bunların BPH ile bağlantısı bilimsel olarak kanıtlanamadı.</p>
+    <p>Bilinen tek kesin etken, testislerin salgıladığı <b>testosteron hormonudur</b>. Ergenlikten önce herhangi bir nedenle testisleri alınan erkeklerde, ileriki yaşlarda ne BPH ne de prostat kanseri gelişir.</p>
+  </section>
+
+  <section id="kimlerde" aria-labelledby="kimlerde-t">
+    <h2 id="kimlerde-t">Kimlerde görülür?</h2>
+    <p>BPH genellikle 40 yaşın üzerindeki erkeklerde görülür ve yaşla birlikte sıklaşır.</p>
+    <ul class="hp-stats">
+      <li><b>%50</b><span>50 yaşın üzerindeki erkeklerde</span></li>
+      <li><b>%65</b><span>60–70 yaş arasındaki erkeklerde</span></li>
+      <li><b>%90</b><span>80 yaşın üzerindeki erkeklerde</span></li>
+    </ul>
+    <div class="hp-note" role="note">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+      <p><b>Her büyüme tedavi gerektirmez.</b> Prostat yalnızca büyüdüğü için tedavi edilmez. Şikâyetler yaşam kalitenizi düşürüyorsa ya da büyüme vücudunuza zarar veriyorsa tedavi gerekir.</p>
+    </div>
+  </section>
+
+  <section id="belirtiler" aria-labelledby="belirtiler-t">
+    <h2 id="belirtiler-t">Belirtiler nelerdir?</h2>
+    <p>BPH’nin belirtileri iki grupta toplanır. Parantez içinde, doktorunuzun ya da raporlarınızın kullanabileceği tıbbi terimleri bulabilirsiniz.</p>
+    <div class="hp-two">
+      <div class="hp-box">
+        <h3>Mesanenin hassaslaşmasıyla ilgili</h3>
+        <p>İrritatif belirtiler</p>
+        <ul class="hp-chk">
+          <li>Sık sık idrara çıkma <span class="hp-term">(pollaküri)</span></li>
+          <li>Gece idrar için uykudan uyanma <span class="hp-term">(noktüri)</span></li>
+          <li>Aniden gelen, ertelenemeyen idrar hissi <span class="hp-term">(sıkışma)</span></li>
+          <li>Bu hisle tuvalete yetişemeyip idrar kaçırma <span class="hp-term">(sıkışma tipi idrar kaçırma)</span></li>
+          <li>İdrar yaparken ağrı <span class="hp-term">(dizüri)</span></li>
+        </ul>
+      </div>
+      <div class="hp-box">
+        <h3>İdrar yolunun daralmasıyla ilgili</h3>
+        <p>Obstrüktif belirtiler</p>
+        <ul class="hp-chk">
+          <li>İdrarın başlamasını beklemek <span class="hp-term">(duraksama)</span></li>
+          <li>İdrar akımının zayıflaması ve incelmesi</li>
+          <li>İdrar yaparken ıkınma</li>
+          <li>İdrar yapmanın uzun sürmesi</li>
+          <li>Kesik kesik idrar yapma</li>
+          <li>İdrarın çatallanması</li>
+          <li>İdrarın sonunda damlama</li>
+          <li>İdrar yaptıktan sonra mesanenin tam boşalmadığı hissi</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hp-note" role="note">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg>
+      <p>Bu belirtilerin bir kısmı idrar yolu enfeksiyonunda ya da başka prostat ve mesane hastalıklarında da görülebilir. Nedenini anlamanın yolu muayenedir.</p>
+    </div>
+  </section>
+
+  <section id="acil" class="hp-alert" aria-labelledby="acil-t">
+    <h2 id="acil-t">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4.5M12 17h.01"></path></svg>
+      Ne zaman beklemeden başvurmalı?
+    </h2>
+    <ul>
+      <li>İdrarınızı hiç yapamıyorsanız <span class="hp-term">(akut idrar tutulması)</span></li>
+      <li>Mesaneniz dolu olduğu hâlde boşaltamıyor, sürekli damla damla idrar kaçırıyorsanız <span class="hp-term">(kronik idrar tutulması)</span></li>
+      <li>İdrarınızda kan görüyorsanız</li>
+      <li>İdrar şikâyetlerinize ateş ve titreme eşlik ediyorsa</li>
+    </ul>
+    <p>Bu durumlarda en yakın acil servise başvurun ya da bizi arayın: <a href="tel:+902122912222">0 (212) 291 22 22</a></p>
+  </section>
+
+  <section id="tani" aria-labelledby="tani-t">
+    <h2 id="tani-t">Tanı nasıl konur?</h2>
+    <p>Muayenede önce şikâyetlerinizi ayrıntılı olarak dinleriz. Ardından genellikle şu adımlar izlenir:</p>
+    <ol class="hp-steps">
+      <li><b>Şikâyetlerin değerlendirilmesi</b>Belirtilerin ne kadar rahatsız ettiğini ölçen kısa bir form doldurmanız istenebilir.</li>
+      <li><b>Fizik muayene</b>Prostatın büyüklüğü ve kıvamı parmakla rektal muayeneyle değerlendirilir.</li>
+      <li><b>Tahliller</b>İdrar tahlili yapılır, kanda PSA değerine bakılır.</li>
+      <li><b>Ultrason</b>Prostatın boyutu ve idrar yaptıktan sonra mesanede kalan idrar miktarı ölçülür. Gerekirse idrar akım hızı da ölçülür <span class="hp-term">(üroflowmetri)</span>.</li>
+    </ol>
+  </section>
+
+  <section id="tedavi" aria-labelledby="tedavi-t">
+    <h2 id="tedavi-t">Tedavi seçenekleri</h2>
+    <p>BPH için geniş bir tedavi yelpazesi vardır. Hangisinin size uygun olduğuna; şikâyetlerinizin ne kadar rahatsız ettiğine, prostatın büyüklüğüne ve genel sağlık durumunuza bakarak birlikte karar veririz.</p>
+    <ul class="hp-opts">
+      <li>
+        <a href="#izlem">
+          <span class="hp-oi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4M8 15h3"></path></svg></span>
+          <b>Bekle-gör (izlem)</b>
+          <span class="hp-ot">Şikâyetiniz yoksa: ilaç ya da ameliyat olmadan, düzenli kontrollerle izlem.</span>
+          <span class="hp-om">Ayrıntılar <Fragment set:html={more} /></span>
+        </a>
+      </li>
+      <li>
+        <a href="#ilac">
+          <span class="hp-oi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"></path><path d="m7 10 7 7"></path></svg></span>
+          <b>İlaç tedavisi</b>
+          <span class="hp-ot">İdrar akımını kolaylaştıran ya da prostatı küçülten ilaçlar; gerekirse ikisi birlikte.</span>
+          <span class="hp-om">Ayrıntılar <Fragment set:html={more} /></span>
+        </a>
+      </li>
+      <li>
+        <a href="#ameliyat">
+          <span class="hp-oi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path><circle cx="12" cy="12" r="4"></circle></svg></span>
+          <b>Ameliyat</b>
+          <span class="hp-ot">BPH’de bilinen en etkili tedavi yöntemleri arasındadır. En sık uygulanan yöntem TUR-P’dir.</span>
+          <span class="hp-om">Ayrıntılar <Fragment set:html={more} /></span>
+        </a>
+      </li>
+    </ul>
+
+    <h3 id="izlem">Bekle-gör (izlem)</h3>
+    <p>Prostatınız büyümüş ama günlük yaşamınızı etkileyen bir idrar şikâyetiniz yoksa, genellikle ilaç ya da ameliyat gerekmez. Üroloğunuzun belirleyeceği aralıklarla (3, 6, 9 ya da 12 ayda bir) yapılan muayene ve değerlendirmelerle izlenirsiniz.</p>
+    <p>Bu sürede hastalıkta bir değişiklik olursa, gereken önlem zamanında alınır ve uygun tedaviye başlanır. Dikkatle izlenerek geçirilen bu döneme “bekle-gör” denir.</p>
+
+    <h3 id="ilac">İlaç tedavisi</h3>
+    <dl class="hp-dl">
+      <div>
+        <dt>Alfa blokerler<small>Doksazosin, terazosin, alfuzosin, tamsulosin, silodosin</small></dt>
+        <dd>Mesane çıkışındaki ve prostattaki düz kasları gevşetir. Mesanenin kasılma gücünü etkilemeden idrar akımını kolaylaştırır. Bu gruptaki ilk ilaçlar yüksek tansiyon tedavisi için geliştirilmiştir.</dd>
+      </div>
+      <div>
+        <dt>5-alfa redüktaz inhibitörleri<small>Finasterid, dutasterid</small></dt>
+        <dd>Prostatı küçülterek etki eder. Günümüzde tek başına kullanılmaları pek önerilmez; alfa blokerlerle birlikte kullanıldıklarında şikâyetleri daha çok hafifletir.</dd>
+      </div>
+      <div>
+        <dt>Kombinasyon tedavisi</dt>
+        <dd>Alfa blokerlerle 5-alfa redüktaz inhibitörlerinin birlikte kullanılmasıdır.</dd>
+      </div>
+      <div>
+        <dt>Bitkisel ürünler<small>Fitoterapi</small></dt>
+        <dd>Amerikan Üroloji Derneği (AUA) kılavuzu, etki biçimleri, etkinlikleri ve güvenilirlikleri yeterli klinik çalışmayla gösterilmediği için bitkisel ürünleri BPH tedavisinde şu an önermemektedir. Etkilerinin büyük ölçüde plasebo etkisiyle sınırlı olduğu düşünülür. Cüce palmiye (saw palmetto), Afrika erik ağacı, çavdar poleni ve ısırgan otu kökü bu ürünlerin en bilinenleridir. Kullanmak istiyorsanız muayenede mutlaka belirtin.</dd>
+      </div>
+    </dl>
+    <div class="hp-note" role="note">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg>
+      <p>Hangi ilacın size uygun olduğuna muayeneden sonra karar verilir. İlaçlara doktorunuza danışmadan başlamayın, kullandığınız ilaçları kendiliğinizden bırakmayın.</p>
+    </div>
+  </section>
+
+  <section id="ameliyat" aria-labelledby="ameliyat-t">
+    <h2 id="ameliyat-t">Ameliyat yöntemleri</h2>
+    <p>Cerrahi tedavi, BPH’de bilinen en etkili tedavi yöntemleri arasındadır. Hangi yöntemin seçileceği prostatın büyüklüğüne ve genel sağlık durumunuza göre belirlenir.</p>
+
+    <h3>TUR-P (kapalı prostat ameliyatı)</h3>
+    <ul class="hp-facts">
+      <li><Fragment set:html={check} />Karında kesi ve dikiş yok</li>
+      <li><Fragment set:html={check} />Genel ya da bölgesel anestezi</li>
+      <li><Fragment set:html={check} />Sonda genellikle 2 günde çıkar</li>
+    </ul>
+    <p>TUR-P (transüretral prostat rezeksiyonu), dünyadaki üroloji merkezlerinin kabul ettiği “altın standart” BPH ameliyatıdır. Genel ya da bölgesel (spinal/epidural) anestezi altında yapılır. İdrar kanalından ilerletilen özel aletlerle, tıkanıklığa yol açan prostat dokusu küçük parçalar hâlinde çıkarılır.</p>
+    <p>Bugün hastaların çoğu TUR-P ile ameliyat edilebilmektedir. Karında kesi ve dikiş olmadığı için iyileşme hızlıdır. Mesaneye takılan idrar sondası genellikle 2 gün içinde çıkarılır. Deneyimli ellerde komplikasyon oranı düşüktür.</p>
+    <div class="hp-vid">
+      <a class="hp-vcard" href="https://www.youtube.com/watch?v=7AEqXmb1dqI" data-yt="7AEqXmb1dqI" data-title="TUR-P ameliyatı – Op. Dr. Tayfun Budak">
+        <span class="hp-vth">
+          <img src="/img/video-turp.webp" alt="" width="480" height="360" loading="lazy" />
+          <span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M8 5.5v13l10.5-6.5z"></path></svg></span>
+        </span>
+        <span class="hp-vtx">
+          <span class="hp-vw">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4.5M12 17h.01"></path></svg>
+            Ameliyat görüntüsü içerir
+          </span>
+          <b>TUR-P ameliyatını izleyin</b>
+          <span class="hp-vs">Video yalnızca siz başlattığınızda yüklenir.</span>
+        </span>
+      </a>
+    </div>
+
+    <h3>Açık prostat ameliyatı</h3>
+    <p>Kapalı yöntemle tamamen çıkarılması zor olan, çok büyümüş prostatlarda tercih edilir. Genel ya da bölgesel (spinal/epidural) anestezi altında, göbeğin 5–6 cm altından yaklaşık 10 cm’lik yatay bir kesi yapılır. Mesaneye ulaşılıp mesane açılır ve büyümüş prostat dokusu “enükleasyon” denen yöntemle çıkarılır. Mesane eriyen dikişlerle kapatılır; mesaneye bir idrar sondası, ameliyat bölgesine de bir dren yerleştirilir.</p>
+    <ul class="hp-after" aria-label="Ameliyattan sonra">
+      <li><b>Dren</b>1–2 gün içinde çıkarılır</li>
+      <li><b>İdrar sondası</b>genellikle 1 hafta sonra çıkarılır</li>
+      <li><b>Dikişler</b>yaklaşık 1 hafta sonra alınır</li>
+    </ul>
+
+    <h3 id="diger">Diğer yöntemler</h3>
+    <p>Aşağıdaki yöntemler belirli hasta gruplarında kullanılır. Size uygun olup olmadığını muayenede konuşabiliriz.</p>
+    <div class="hp-acc">
+      <details>
+        <summary><span>Lazer tedavileri<small>4 yöntem</small></span><span class="hp-pm" aria-hidden="true"></span></summary>
+        <div class="hp-accb">
+          <dl class="hp-dl">
+            <div><dt>Holmiyum lazer enükleasyonu (HoLEP)</dt><dd>Büyümüş prostat lobları, açık ameliyata benzer biçimde ama kapalı yöntemle ve lazerle ayrılıp mesaneye itilir, ardından dışarı alınır. Her büyüklükteki prostata uygulanabilir.</dd></div>
+            <div><dt>Tulyum lazer enükleasyonu (ThuLEP)</dt><dd>Benzer bir lazer enükleasyon yöntemidir. Güçlü kesme özelliği sayesinde dokuda daha az hasar ve daha hızlı iyileşme hedeflenir.</dd></div>
+            <div><dt>Holmiyum lazer rezeksiyonu (HoLRP)</dt><dd>Prostat dokusu lazerle parça parça kesilir ve çalışma kanalından dışarı alınır.</dd></div>
+            <div><dt>Lazerle buharlaştırma (PVP)</dt><dd>532 nm dalga boyundaki lazerin enerjisiyle doku sıcaklığı aniden yükseltilir ve prostat dokusu buharlaştırılır.</dd></div>
+          </dl>
+        </div>
+      </details>
+      <details>
+        <summary><span>Minimal invaziv yöntemler<small>4 yöntem</small></span><span class="hp-pm" aria-hidden="true"></span></summary>
+        <div class="hp-accb">
+          <dl class="hp-dl">
+            <div><dt>Mikrodalga tedavisi (TUMT)</dt><dd>İdrar kanalından verilen mikrodalga enerjisiyle prostat dokusu ısıtılır. Tıkanıklığa yol açan dokunun bir bölümü zamanla yok olur ve tıkanmaya bağlı şikâyetler azalır.</dd></div>
+            <div><dt>İğne ablasyonu (TUNA)</dt><dd>İdrar kanalından prostata yerleştirilen iğnelerle düşük düzeyde radyofrekans enerjisi verilir ve dokunun bir bölümü yok edilir.</dd></div>
+            <div><dt>Odaklanmış ultrason (HIFU)</dt><dd>Ultrason ışını yalnızca hedeflenen noktada ısı oluşturur; çevre dokulara zarar vermeden prostat dokusu yakılarak küçültülür. Makattan uygulanır ve anestezi gerektirir.</dd></div>
+            <div><dt>Prostat stentleri</dt><dd>Büyümüş prostatın sıkıştırdığı idrar kanalını açık tutan küçük tüplerdir. Kalıcı bir tedavi olarak önerilmez. Ameliyat gerektiği hâlde anestezi alamayan ve mesanesini boşaltamayan hastalarda, kalıcı sonda yerine düşünülebilir.</dd></div>
+          </dl>
+        </div>
+      </details>
+      <details>
+        <summary><span>Su buharı tedavisi</span><span class="hp-pm" aria-hidden="true"></span></summary>
+        <div class="hp-accb"><p>Yüksek ısılı su buharı, idrar kanalından ilerletilen ince bir kamerayla (sistoskop) prostat dokusuna verilir. Böylece prostatın büyüyen bölümleri küçültülür.</p></div>
+      </details>
+      <details>
+        <summary><span>Prostata alkol (etanol) enjeksiyonu</span><span class="hp-pm" aria-hidden="true"></span></summary>
+        <div class="hp-accb"><p>Prostat dokusuna saf alkol (dehidrate etanol) enjekte edilir. Dokunun bir bölümü yok edilerek prostatın küçülmesi sağlanır.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="sss" aria-labelledby="sss-t">
+    <h2 id="sss-t">Sık sorulanlar</h2>
+    <div class="hp-faq">
+      {faq.map((f, i) => (
+        <details open={i === 0}>
+          <summary>{f.q}<span class="hp-pm" aria-hidden="true"></span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</HastalikLayout>

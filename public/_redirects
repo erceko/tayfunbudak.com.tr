@@ -1,0 +1,3 @@
+# Old WordPress addresses → new pages (301). The full list will be generated from the WP REST API (docs/PLAN.md §4).
+/prostat/prostat-2/  /prostat/bph-iyi-huylu-prostat-buyumesi/  301
+/prostat/prostat-2   /prostat/bph-iyi-huylu-prostat-buyumesi/  301

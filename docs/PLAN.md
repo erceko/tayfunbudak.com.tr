@@ -193,3 +193,44 @@ Akış: 4 anasayfa önizlemesi → seçim / karma → iç sayfa şablonları (ha
 | SEO kaybı | Aynı alan adı, aynı TR URL'leri, eksiksiz 301 haritası, Search Console takibi |
 | Mevzuat (sağlık tanıtımı / KVKK) | Hasta yorumu yok, ölçülü dil, KVKK metinlerinin güncellenmesi, hukukçu kontrolü önerisi |
 | Panelsiz yapıda içerik güncelleme zorluğu | İçerik düz Markdown dosyalarında durur. İleride gerekirse Astro'ya sonradan bir panel (Keystatic) eklenebilir |
+
+---
+
+## 11. Hastalık sayfalarının taşınması (ilk örnek: BPH)
+
+**Örnek sayfa:** `/prostat/bph-iyi-huylu-prostat-buyumesi/` (eski adres `/prostat/prostat-2/` → 301, `public/_redirects`).
+
+**Ortak şablon:** `src/layouts/HastalikLayout.astro`. Her hastalık sayfası aynı iskelete oturur; sayfa dosyası yalnızca metinleri ve bölümleri verir:
+
+| Sırayla | Ne var | Neden |
+|---|---|---|
+| Sayfa başlığı (lacivert) | Konum satırı, kategori, H1, iki cümlelik giriş, Randevu Al + telefon, "Tıbbi içerik: Op. Dr. Tayfun Budak", güncelleme tarihi, okuma süresi | Hasta doğru sayfada olduğunu ve içeriği kimin yazdığını hemen görür |
+| "Kısaca" kartı | 3–4 maddelik özet | Sayfanın tamamını okumayan hasta da ana bilgiyi alır |
+| İçindekiler | Masaüstünde solda sabit, okunan bölüm işaretlenir; telefonda açılır kapanır kutu | Uzun sayfada kaybolmamak için |
+| Nedir / Neden olur / Kimlerde görülür | Kısa paragraflar, çizim, büyük rakamlar | Sade dil, tıbbi terim parantez içinde |
+| Belirtiler | İki gruplu liste | Hasta kendi şikâyetini tanır |
+| "Ne zaman beklemeden başvurmalı?" | Kırmızı uyarı kutusu | Acil durum gözden kaçmaz |
+| Tanı | Numaralı adımlar | Muayenede ne olacağı bilinir, kaygı azalır |
+| Tedavi seçenekleri | Üç kart (izlem / ilaç / ameliyat) → ayrıntılar | Önce genel resim, sonra ayrıntı |
+| Diğer yöntemler | Açılır kapanır kutular | Az kullanılan yöntemler sayfayı uzatmaz |
+| Video | Bulanık önizleme + "Ameliyat görüntüsü içerir" uyarısı; tıklanınca yüklenir | İstemeyen görmez, sayfa hızlı kalır |
+| Sık sorulanlar | 3–5 soru (FAQPage şeması) | Arama motorlarında soru-cevap görünümü |
+| Randevu kartı + İlgili konular | Randevu Al / Ara / WhatsApp, 3 ilgili bağlantı | Okuduktan sonra bir sonraki adım |
+
+**Her sayfa için adımlar:**
+1. Eski sayfanın metni ve görselleri tarayıcıyla alınır (SiteGround bot korumasından dolayı WebFetch boş döner).
+2. Metin şablona göre bölünür; Türkçe sadeleştirilir, tıbbi içerik korunur.
+3. Mevzuat temizliği: ilaç/takviye ticari markaları, cihaz markaları, hasta yorumları, önce/sonra görselleri ve kesin sonuç vaatleri çıkarılır.
+4. Görseller WebP'ye çevrilir (`public/img/`).
+5. Eski adres → yeni adres satırı `public/_redirects` dosyasına eklenir; anasayfadaki kart linki güncellenir.
+6. Telefon (390 px), tablet (768 px), masaüstü (1366/1440 px) ekran görüntüsüyle kontrol edilir.
+7. Dr. Budak'ın onayına sunulur (eklenen ve değiştirilen yerler aşağıdaki gibi listelenir).
+
+**BPH sayfasında Dr. Budak'ın onayını bekleyenler:**
+- *Yeni eklenen:* "Tanı nasıl konur?" bölümü (form, rektal muayene, idrar tahlili + PSA, ultrason, üroflowmetri).
+- *Yeni eklenen:* Acil uyarı kutusunda "idrarda kan" ve "ateş ve titreme" maddeleri; "Bu belirtiler başka hastalıklarda da görülebilir" notu; "ilaçlara doktorunuza danışmadan başlamayın/bırakmayın" notu.
+- *Düzeltilen:* "Alfa blokerler aslında hipertansiyon için geliştirilmiştir" → "Bu gruptaki **ilk** ilaçlar yüksek tansiyon için geliştirilmiştir" (tamsulosin ve silodosin doğrudan prostat için geliştirildi).
+- *Yumuşatılan:* "tecrübeli ellerde çok düşük komplikasyon" → "deneyimli ellerde komplikasyon oranı düşüktür"; "hiçbir ilaç cerrahiye eşdeğer başarıya ulaşamadı" cümlesi çıkarıldı.
+- *Çıkarılan:* Bitkisel ürünlerin ticari adları (Permixon, Tadenan, Cernilton, Harzol, Azurusat/Azuprostat) ve ayrıntılı etki mekanizmaları; "kullanılmalarında genellikle sakınca yoktur" ifadesi; Greenlight ve Rezum marka adları ("lazerle buharlaştırma", "su buharı tedavisi" olarak yazıldı).
+- *Çıkarılan:* TUR-P öncesi/sonrası endoskopik görüntü (önce/sonra görseli kuralı). Ameliyat videosu uyarıyla duruyor.
+- *Sorulacak:* Prostat çiziminin kaynağı ve kullanım hakkı.

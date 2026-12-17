@@ -1,0 +1,464 @@
+---
+// Shared template for condition pages (BPH, kidney stones, varicocele …).
+// The page supplies the texts and sections; this layout adds the page header, the table of contents,
+// the appointment card, related links and the site chrome.
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+
+interface Crumb { href?: string; label: string }
+interface TocItem { id: string; label: string }
+interface Related { href: string; title: string; text: string }
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  eyebrow: string;
+  h1: string;
+  lead: string;
+  /** Shown as "Son güncelleme", e.g. "Aralık 2026". */
+  updated: string;
+  /** ISO date for structured data, e.g. "2026-12-17". */
+  updatedIso: string;
+  readMinutes: number;
+  crumbs: Crumb[];
+  toc: TocItem[];
+  related?: Related[];
+  /** Name of the condition for structured data. */
+  condition: { name: string; alternateName?: string[] };
+  faq?: { q: string; a: string }[];
+}
+const { title, description, path, eyebrow, h1, lead, updated, updatedIso, readMinutes, crumbs, toc, related = [], condition, faq = [] } = Astro.props;
+
+const SITE = 'https://tayfunbudak.com.tr';
+const TEL = 'tel:+902122912222';
+const WA = 'https://wa.me/905306619000?text=Merhaba%2C%20randevu%20almak%20istiyorum.';
+
+const schema: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    name: h1,
+    description,
+    url: SITE + path,
+    inLanguage: 'tr',
+    dateModified: updatedIso,
+    about: { '@type': 'MedicalCondition', ...condition },
+    author: { '@type': 'Physician', name: 'Op. Dr. Tayfun Budak', url: SITE + '/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      item: new URL(c.href ?? path, SITE).href,
+    })),
+  },
+];
+if (faq.length) {
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+const arrow = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+---
+<Base title={title} description={description} path={path} schema={schema}>
+  <Header />
+  <main class="hp">
+    <section class="hp-hero" aria-labelledby="hp-h1">
+      <div class="hp-wrap hp-hgrid">
+        <div class="hp-htxt">
+          <nav class="hp-bc" aria-label="Bulunduğunuz yer">
+            <ol>
+              {crumbs.map((c) => (
+                <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+              ))}
+            </ol>
+          </nav>
+          <p class="hp-eb">{eyebrow}</p>
+          <h1 class="hp-h1" id="hp-h1">{h1}</h1>
+          <p class="hp-lead">{lead}</p>
+          <div class="hp-ctas" data-mbar-hide>
+            <a class="hp-btn" href="/#randevu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+              Randevu Al
+            </a>
+            <a class="hp-btnO" href={TEL}>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.4-2.3 1.4a11 11 0 0 0 6.2 6.2l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"></path></svg>
+              0 (212) 291 22 22
+            </a>
+          </div>
+          <div class="hp-meta">
+            <img src="/img/dr-tayfun-budak-portre.webp" alt="" width="44" height="44" />
+            <p>
+              <span>Tıbbi içerik: <b>Op. Dr. Tayfun Budak</b>, Üroloji Uzmanı</span>
+              <span class="hp-mrow"><span>Güncelleme: {updated}</span><span aria-hidden="true">·</span><span>{readMinutes} dk okuma</span></span>
+            </p>
+          </div>
+        </div>
+        {Astro.slots.has('ozet') && (
+          <aside class="hp-ozet" aria-labelledby="hp-ozet-t">
+            <slot name="ozet" />
+          </aside>
+        )}
+      </div>
+    </section>
+
+    <div class="hp-wrap hp-body">
+      <aside class="hp-side">
+        <nav class="hp-toc" aria-labelledby="hp-toc-t">
+          <p class="hp-toct" id="hp-toc-t">Bu sayfada</p>
+          <ol>
+            {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+          </ol>
+        </nav>
+        <div class="hp-mini">
+          <p><b>Sorunuz mu var?</b>Hafta içi 10.00–17.30, cumartesi 10.00–14.30 arasında bize ulaşabilirsiniz.</p>
+          <a class="hp-minit" href={TEL}>0 (212) 291 22 22</a>
+          <a class="hp-btn hp-btnS" href="/#randevu">Randevu Al</a>
+        </div>
+      </aside>
+
+      <article class="hp-art">
+        <details class="hp-tocm">
+          <summary>
+            <span>Bu sayfada</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <ol>
+            {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+          </ol>
+        </details>
+
+        <slot />
+
+        <section class="hp-cta" aria-labelledby="hp-cta-t">
+          <div>
+            <h2 id="hp-cta-t">Şikâyetlerinizi birlikte değerlendirelim</h2>
+            <p>Muayenede şikâyetlerinizi dinler, gerekli tetkiklerle size uygun tedaviyi birlikte planlarız.</p>
+            <p class="hp-ctah">Hafta içi 10.00–17.30 · Cumartesi 10.00–14.30 · Nişantaşı, Şişli</p>
+          </div>
+          <div class="hp-ctab">
+            <a class="hp-btn" href="/#randevu">Randevu Al</a>
+            <a class="hp-btnO" href={TEL}>Ara</a>
+            <a class="hp-btnO" href={WA}>WhatsApp</a>
+          </div>
+        </section>
+
+        {related.length > 0 && (
+          <nav class="hp-rel" aria-labelledby="hp-rel-t">
+            <h2 id="hp-rel-t">İlgili konular</h2>
+            <ul>
+              {related.map((r) => (
+                <li><a href={r.href}><b>{r.title}</b><span>{r.text}</span><i set:html={arrow} /></a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </article>
+    </div>
+  </main>
+  <Footer />
+  <MobileBar />
+</Base>
+
+<style is:global>
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+.hp-wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* Page header */
+.hp-hero{position:relative;overflow:hidden;background:#201444;color:#ffffff}
+.hp-hero::before{content:"";position:absolute;right:-180px;top:-220px;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(172,31,45,.22),rgba(172,31,45,0));pointer-events:none}
+.hp-hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:36px;padding-bottom:56px}
+.hp-bc ol{display:flex;flex-wrap:wrap;gap:4px 0;margin:0 0 26px;padding:0;list-style:none;font-size:14px;color:#b9b2d9}
+.hp-bc li{display:flex;align-items:center}
+.hp-bc li+li::before{content:"";width:6px;height:6px;margin:0 12px;border-right:1.5px solid #8f87b5;border-top:1.5px solid #8f87b5;transform:rotate(45deg)}
+.hp-bc a{display:inline-block;padding:4px 0;color:#d6d0ec;text-decoration:none}
+.hp-bc a:hover{color:#ffffff;text-decoration:underline}
+.hp-bc [aria-current]{color:#b9b2d9}
+.hp-eb{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3a5af}
+.hp-eb::before{content:"";width:28px;height:2px;background:currentColor}
+.hp-h1{margin:0 0 18px;font-size:clamp(34px,4.1vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.028em;color:#ffffff}
+.hp-lead{margin:0;max-width:600px;font-size:18.5px;line-height:1.65;color:#d6d0ec}
+.hp-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;border-radius:12px;background:#ac1f2d;color:#ffffff;font-weight:700;text-decoration:none;transition:background .2s}
+.hp-btn:hover{background:#8e1825;color:#ffffff}
+.hp-btnO{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 22px;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);color:#ffffff;font-weight:700;text-decoration:none;transition:background .2s,border-color .2s}
+.hp-btnO:hover{background:#ffffff;border-color:#ffffff;color:#201444}
+.hp-meta{display:flex;align-items:center;gap:14px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.hp-meta img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#3a2c6e}
+.hp-meta p{display:flex;flex-direction:column;gap:2px;margin:0;font-size:14.5px;line-height:1.45;color:#b9b2d9}
+.hp-meta b{color:#ffffff;font-weight:700}
+.hp-mrow{display:flex;flex-wrap:wrap;gap:0 8px}
+
+/* "In short" card in the page header */
+.hp-ozet{align-self:center;padding:28px 28px 26px;border-radius:22px;background:#ffffff;color:#4c4766;box-shadow:0 24px 60px rgba(10,4,30,.35)}
+.hp-ozet h2{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:20px;font-weight:800;letter-spacing:-.01em;color:#201444}
+.hp-ozet h2 span{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:#fbe7ea;color:#ac1f2d}
+.hp-ozet ul{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.hp-ozet li{position:relative;padding-left:30px;font-size:16px;line-height:1.55}
+.hp-ozet li::before{content:"";position:absolute;left:2px;top:4px;width:18px;height:18px;border-radius:50%;background:#efeafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23201444' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.hp-ozet b{color:#201444}
+
+/* Body: table of contents + article */
+.hp-body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:72px;align-items:start;padding-top:64px;padding-bottom:104px}
+.hp-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:20px}
+.hp-toct{margin:0 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#201444}
+.hp-toc ol{margin:0;padding:0;list-style:none;border-left:2px solid #e3def0}
+.hp-toc a{display:block;margin-left:-2px;padding:7px 0 7px 16px;border-left:2px solid transparent;font-size:15px;font-weight:600;line-height:1.35;color:#625c7d;text-decoration:none;transition:color .15s,border-color .15s}
+.hp-toc a:hover{color:#201444}
+.hp-toc a.is-on{border-left-color:#ac1f2d;color:#201444;font-weight:800}
+.hp-mini{padding:20px;border-radius:18px;background:#ffffff;border:1px solid #e9e4f5}
+.hp-mini p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#625c7d}
+.hp-mini b{display:block;margin-bottom:4px;font-size:16px;color:#201444}
+.hp-mini .hp-minit{display:inline-block;margin-bottom:14px;padding:2px 0;font-size:17px;font-weight:800;color:#201444;text-decoration:none}
+.hp-mini .hp-minit:hover{color:#ac1f2d}
+.hp-btnS{width:100%;min-height:46px;padding:11px 18px}
+.hp-tocm{display:none}
+
+.hp-art{min-width:0;max-width:740px;font-size:17.5px;line-height:1.75;color:#4c4766}
+.hp-art>section{scroll-margin-top:24px}
+.hp-art>section+section{margin-top:72px}
+.hp-art h2{margin:0 0 20px;font-size:clamp(26px,2.4vw,34px);line-height:1.18;font-weight:800;letter-spacing:-.02em;color:#201444}
+.hp-art h3{margin:40px 0 12px;font-size:21px;line-height:1.3;font-weight:800;letter-spacing:-.01em;color:#201444;scroll-margin-top:24px}
+.hp-art p{margin:0 0 16px}
+.hp-art b,.hp-art strong{color:#201444}
+.hp-art abbr{text-decoration:none}
+.hp-art a{color:#ac1f2d;font-weight:600}
+.hp-art a:hover{color:#201444}
+.hp-term{color:#7a7496;font-size:.9em;white-space:nowrap}
+
+/* Info note */
+.hp-note{display:flex;gap:14px;align-items:flex-start;margin:24px 0;padding:18px 20px;border-radius:16px;background:#f1edfb;color:#3f3a5c;font-size:16.5px;line-height:1.65}
+.hp-note svg{flex:none;margin-top:2px;color:#201444}
+.hp-note p{margin:0}
+
+/* Figure */
+.hp-fig{margin:28px 0;padding:20px;border-radius:20px;background:#ffffff;border:1px solid #e9e4f5}
+.hp-fig img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.hp-fig figcaption{margin-top:12px;font-size:14.5px;line-height:1.5;text-align:center;color:#625c7d}
+
+/* Big numbers */
+.hp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 8px;padding:0;list-style:none}
+.hp-stats li{padding:22px 20px;border-radius:18px;background:#ffffff;border:1px solid #e9e4f5}
+.hp-stats b{display:block;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.03em;color:#201444}
+.hp-stats span{display:block;margin-top:10px;font-size:15px;line-height:1.45;color:#625c7d}
+
+/* Symptom lists */
+.hp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.hp-box{padding:24px 22px;border-radius:20px;background:#ffffff;border:1px solid #e9e4f5}
+.hp-box h3{margin:0 0 4px;font-size:18.5px}
+.hp-box>p{margin:0 0 14px;font-size:14.5px;color:#7a7496}
+.hp-chk{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.hp-chk li{position:relative;padding-left:30px;font-size:16.5px;line-height:1.5;color:#3f3a5c}
+.hp-chk li::before{content:"";position:absolute;left:3px;top:5px;width:14px;height:14px;border-radius:50%;background:#efeafa;box-shadow:inset 0 0 0 4px #efeafa,inset 0 0 0 7px #201444}
+.hp-chk .hp-term{display:inline}
+
+/* Warning box */
+.hp-alert{margin:0;padding:26px 24px;border-radius:20px;background:#fff1f3;border:1px solid #f3c2c9}
+.hp-alert h2{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:clamp(22px,2vw,26px);color:#8f1a27}
+.hp-alert h2 svg{flex:none}
+.hp-alert ul{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;padding:0;list-style:none}
+.hp-alert li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.55;color:#4a2530}
+.hp-alert li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:50%;background:#ac1f2d}
+.hp-alert p{margin:0;font-size:16.5px;color:#4a2530}
+.hp-alert a{white-space:nowrap;color:#8f1a27;font-weight:800}
+
+/* Steps */
+.hp-steps{counter-reset:s;display:flex;flex-direction:column;gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.hp-steps li{counter-increment:s;position:relative;padding:18px 20px 18px 66px;border-radius:16px;background:#ffffff;border:1px solid #e9e4f5;font-size:16.5px;line-height:1.6}
+.hp-steps li::before{content:counter(s);position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:50%;background:#201444;color:#ffffff;font-size:15px;font-weight:800;line-height:32px;text-align:center}
+.hp-steps b{display:block;margin-bottom:2px}
+
+/* Treatment overview cards */
+.hp-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 8px;padding:0;list-style:none}
+.hp-opts a{display:flex;flex-direction:column;height:100%;padding:22px 20px;border-radius:20px;background:#ffffff;border:1px solid #e9e4f5;color:inherit;font-weight:400;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.hp-opts a:hover{border-color:#f3a5af;box-shadow:0 16px 34px rgba(32,20,68,.10);transform:translateY(-2px);color:inherit}
+.hp-opts .hp-oi{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:14px;border-radius:13px;background:#f1edfb;color:#201444}
+.hp-opts b{font-size:18px;line-height:1.3}
+.hp-opts span.hp-ot{margin-top:8px;font-size:15.5px;line-height:1.55;color:#4c4766}
+.hp-opts .hp-om{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:700;color:#ac1f2d}
+
+/* Medicine list */
+.hp-dl{margin:20px 0;padding:0;border-top:1px solid #e9e4f5}
+.hp-dl>div{padding:18px 0;border-bottom:1px solid #e9e4f5}
+.hp-dl dt{font-size:17.5px;font-weight:800;line-height:1.4;color:#201444}
+.hp-dl dt small{display:block;margin-top:2px;font-size:14.5px;font-weight:600;color:#7a7496}
+.hp-dl dd{margin:6px 0 0;font-size:16.5px;line-height:1.65}
+
+/* Facts */
+.hp-facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px;padding:0;list-style:none}
+.hp-facts li{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#ffffff;border:1px solid #e3def0;font-size:15px;font-weight:700;line-height:1.3;color:#201444}
+.hp-facts svg{flex:none;color:#ac1f2d}
+.hp-after{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.hp-after li{padding:16px 18px;border-radius:16px;background:#ffffff;border:1px solid #e9e4f5;font-size:15px;line-height:1.5;color:#625c7d}
+.hp-after b{display:block;font-size:16.5px}
+
+/* Video (loads on click) */
+.hp-vid{margin:8px 0 0}
+.hp-vcard{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:center;gap:0;overflow:hidden;border-radius:20px;background:#201444;color:#ffffff;font-weight:400;text-decoration:none}
+.hp-vcard:hover{color:#ffffff}
+.hp-vth{position:relative;align-self:stretch;min-height:150px;overflow:hidden;background:#0d0820}
+.hp-vth img{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(10px) saturate(.7) brightness(.75)}
+.hp-vth span{position:absolute;left:50%;top:50%;display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#ac1f2d;box-shadow:0 0 0 8px rgba(172,31,45,.25);transition:transform .2s}
+.hp-vcard:hover .hp-vth span{transform:scale(1.07)}
+.hp-vtx{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:22px 24px}
+.hp-vw{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(243,165,175,.16);color:#f3a5af;font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.hp-vtx b{font-size:18.5px;line-height:1.3;color:#ffffff}
+.hp-vtx span.hp-vs{font-size:15px;line-height:1.5;color:#c9c2e3}
+.hp-vframe{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:20px;background:#000}
+.hp-vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* Accordions */
+.hp-acc{margin:20px 0 0;border-top:1px solid #e3def0}
+.hp-acc details{border-bottom:1px solid #e3def0}
+.hp-acc summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 4px;cursor:pointer;list-style:none;font-size:18px;font-weight:800;line-height:1.35;color:#201444}
+.hp-acc summary::-webkit-details-marker{display:none}
+.hp-acc summary small{display:block;margin-top:2px;font-size:14.5px;font-weight:600;color:#7a7496}
+.hp-acc summary:hover{color:#ac1f2d}
+.hp-pm{flex:none;position:relative;width:32px;height:32px;border-radius:50%;background:#f1edfb}
+.hp-pm::before,.hp-pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:#201444;border-radius:2px;transition:transform .2s}
+.hp-pm::after{transform:rotate(90deg)}
+.hp-acc details[open] .hp-pm{background:#fbe7ea}
+.hp-acc details[open] .hp-pm::after{transform:rotate(0deg)}
+.hp-acc .hp-accb{padding:0 4px 20px}
+.hp-acc .hp-dl{margin:0;border-top:0}
+.hp-acc .hp-dl>div{padding:12px 0}
+.hp-acc .hp-dl>div:last-child{border-bottom:0}
+
+/* FAQ */
+.hp-faq{border-top:1px solid #e3def0}
+.hp-faq details{border-bottom:1px solid #e3def0}
+.hp-faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 4px;cursor:pointer;list-style:none;font-size:18px;font-weight:800;line-height:1.35;color:#201444}
+.hp-faq summary::-webkit-details-marker{display:none}
+.hp-faq summary:hover{color:#ac1f2d}
+.hp-faq details p{margin:0;padding:0 52px 22px 4px;font-size:16.5px;line-height:1.7}
+.hp-faq details[open] .hp-pm{background:#fbe7ea}
+.hp-faq details[open] .hp-pm::after{transform:rotate(0deg)}
+
+/* Appointment card */
+.hp-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 32px;align-items:center;margin-top:80px;padding:34px 32px;border-radius:24px;background:#201444;color:#d6d0ec}
+.hp-cta h2{margin:0 0 8px;font-size:clamp(24px,2.2vw,30px);color:#ffffff}
+.hp-cta p{margin:0;font-size:16.5px;line-height:1.6}
+.hp-cta .hp-ctah{margin-top:12px;font-size:14.5px;color:#b9b2d9}
+.hp-ctab{display:flex;flex-direction:column;gap:10px;min-width:210px}
+.hp-cta .hp-btn,.hp-cta .hp-btnO{width:100%;min-height:48px;padding:11px 20px}
+.hp-cta a.hp-btn,.hp-cta a.hp-btnO{color:#ffffff}
+.hp-cta a.hp-btnO:hover{color:#201444}
+
+/* Related */
+.hp-rel{margin-top:56px}
+.hp-rel h2{font-size:24px}
+.hp-rel ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.hp-rel a{position:relative;display:flex;flex-direction:column;height:100%;padding:20px 20px 46px;border-radius:18px;background:#ffffff;border:1px solid #e9e4f5;color:inherit;font-weight:400;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.hp-rel a:hover{border-color:#f3a5af;box-shadow:0 14px 30px rgba(32,20,68,.08);color:inherit}
+.hp-rel b{font-size:17px;line-height:1.35}
+.hp-rel span{margin-top:6px;font-size:15px;line-height:1.5;color:#625c7d}
+.hp-rel i{position:absolute;left:20px;bottom:18px;display:inline-flex;color:#ac1f2d}
+
+.hp a:focus-visible,.hp summary:focus-visible{outline:2px solid #ac1f2d;outline-offset:3px;border-radius:10px}
+.hp-hero a:focus-visible{outline-color:#f3a5af}
+
+@media (max-width: 1100px){
+  .hp-body{grid-template-columns:220px minmax(0,1fr);gap:48px}
+}
+@media (max-width: 1020px){
+  .hp-hgrid{grid-template-columns:1fr;gap:32px;padding-bottom:48px}
+  .hp-ozet{max-width:640px}
+  .hp-body{display:block;padding-top:40px;padding-bottom:80px}
+  .hp-side{display:none}
+  .hp-art{margin:0 auto}
+  .hp-tocm{display:block;margin:0 0 48px;border-radius:16px;background:#ffffff;border:1px solid #e3def0}
+  .hp-tocm summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 18px;cursor:pointer;list-style:none;font-size:16px;font-weight:800;color:#201444}
+  .hp-tocm summary::-webkit-details-marker{display:none}
+  .hp-tocm summary svg{transition:transform .2s}
+  .hp-tocm[open] summary svg{transform:rotate(180deg)}
+  .hp-tocm ol{margin:0;padding:4px 18px 12px;list-style:none;border-top:1px solid #eeebf6}
+  .hp-tocm a{display:flex;align-items:center;min-height:44px;color:#201444;font-weight:600;text-decoration:none}
+}
+@media (max-width: 760px){
+  .hp-two,.hp-opts,.hp-rel ul,.hp-after{grid-template-columns:1fr}
+  .hp-cta{grid-template-columns:1fr;padding:28px 22px}
+  .hp-ctab{min-width:0}
+  .hp-vcard{grid-template-columns:1fr}
+  .hp-vth{min-height:150px}
+}
+@media (max-width: 640px){
+  .hp-wrap{padding-left:20px;padding-right:20px}
+  .hp-bc li{display:none}
+  .hp-bc li:nth-last-child(2){display:flex}
+  .hp-bc li+li::before{display:none}
+  .hp-bc li:nth-last-child(2)::before{content:"";display:block;width:7px;height:7px;margin:0 10px 0 3px;border:0;border-left:1.5px solid #d6d0ec;border-bottom:1.5px solid #d6d0ec;transform:rotate(45deg)}
+  .hp-hgrid{padding-top:24px}
+  .hp-bc ol{margin-bottom:20px}
+  .hp-lead{font-size:17px}
+  .hp-ctas a{flex:1 1 100%}
+  .hp-ozet{padding:22px 20px;margin:0 -4px}
+  .hp-art{font-size:17px}
+  .hp-art>section+section{margin-top:56px}
+  .hp-stats{grid-template-columns:1fr;gap:10px}
+  .hp-stats li{display:flex;align-items:center;gap:16px;padding:16px 18px}
+  .hp-stats b{flex:none;width:84px;font-size:34px}
+  .hp-stats span{margin:0}
+  .hp-steps li{padding:16px 16px 16px 58px}
+  .hp-steps li::before{left:14px}
+  .hp-faq details p{padding-right:4px}
+  .hp-fig{padding:12px}
+}
+</style>
+
+<script>
+  // Highlight the current section in the table of contents.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.hp-toc a'));
+  const sections = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter(Boolean) as HTMLElement[];
+  if (sections.length && 'IntersectionObserver' in window) {
+    const visible = new Set<string>();
+    const mark = () => {
+      const first = sections.find((s) => visible.has(s.id));
+      if (!first) return;
+      links.forEach((a) => {
+        const on = a.hash === `#${first.id}`;
+        a.classList.toggle('is-on', on);
+        if (on) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+        mark();
+      },
+      { rootMargin: '-15% 0px -55% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+
+  // Close the phone table of contents after a choice.
+  const tocm = document.querySelector<HTMLDetailsElement>('.hp-tocm');
+  tocm?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) tocm.open = false;
+  });
+
+  // Videos: play in place on click (youtube-nocookie); without JavaScript the link opens YouTube.
+  document.querySelectorAll<HTMLAnchorElement>('a.hp-vcard[data-yt]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const box = document.createElement('div');
+      box.className = 'hp-vframe';
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+      f.title = a.dataset.title ?? 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      box.appendChild(f);
+      a.replaceWith(box);
+    });
+  });
+</script>

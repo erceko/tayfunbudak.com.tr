@@ -5,8 +5,15 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  /** Site path of this page, e.g. "/prostat/bph-iyi-huylu-prostat-buyumesi/". Used for the canonical link. */
+  path?: string;
+  /** Preload the hero photo (homepage only). */
+  preloadHero?: boolean;
+  /** Extra JSON-LD objects for this page. */
+  schema?: object[];
 }
-const { title, description } = Astro.props;
+const { title, description, path = '/', preloadHero = false, schema = [] } = Astro.props;
+const canonical = new URL(path, 'https://tayfunbudak.com.tr').href;
 
 const physician = {
   '@context': 'https://schema.org',
@@ -48,9 +55,10 @@ const physician = {
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#201444" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="canonical" href="https://tayfunbudak.com.tr/" />
-    <link rel="preload" as="image" href="/img/dr-tayfun-budak.webp" />
+    <link rel="canonical" href={canonical} />
+    {preloadHero && <link rel="preload" as="image" href="/img/dr-tayfun-budak.webp" />}
     <script type="application/ld+json" set:html={JSON.stringify(physician)} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
     <slot />

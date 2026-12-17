@@ -1,0 +1,68 @@
+---
+// "First, do no harm" in five languages. A slow, calm ticker at the top of the footer (site-wide).
+// Text is written in capitals in the source on purpose: CSS uppercasing would follow the page
+// language (Turkish) and turn the Latin "i" into "İ".
+const items = [
+  { lang: 'la', text: 'PRIMUM NIHIL NOCERE!' },
+  { lang: 'tr', text: 'ÖNCE ZARAR VERME!' },
+  { lang: 'en', text: 'FIRST, DO NO HARM!' },
+  { lang: 'fr', text: 'D’ABORD, NE PAS NUIRE\u202F!' },
+  { lang: 'de', text: 'ZUERST EINMAL NICHT SCHADEN!' },
+];
+// One visible copy for screen readers; two more for a seamless loop on wide screens.
+const copies = [false, true, true];
+---
+<aside class="mt-band" aria-label="Hekimlik ilkemiz">
+  <div class="mt-vp">
+    <div class="mt-run">
+      {copies.map((hidden) => (
+        <ul class="mt-list" aria-hidden={hidden ? 'true' : undefined}>
+          {items.map((i) => <li lang={i.lang}>{i.text}</li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <button class="mt-stop" type="button" aria-pressed="false" aria-label="Kayan yazıyı durdur" title="Kayan yazıyı durdur">
+    <svg class="mt-ip" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"></path></svg>
+    <svg class="mt-ig" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"></path></svg>
+  </button>
+</aside>
+
+<style is:global>
+.mt-band{position:relative;display:flex;align-items:center;background:#ebe6f7;border-bottom:1px solid #e1dcef;color:#201444}
+.mt-vp{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mt-run{display:flex;width:max-content;animation:mt-move 48s linear infinite}
+.mt-vp:hover .mt-run,.mt-band.is-stopped .mt-run{animation-play-state:paused}
+.mt-list{display:flex;flex:none;align-items:center;margin:0;padding:0;list-style:none}
+.mt-list li{display:flex;align-items:center;padding:17px 0;font-size:13px;font-weight:700;line-height:1.2;letter-spacing:.16em;white-space:nowrap}
+.mt-list li::after{content:"";width:34px;height:2px;margin:0 26px;border-radius:2px;background:#ac1f2d;opacity:.55}
+.mt-stop{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 8px 0 0;padding:0;border:0;border-radius:50%;background:transparent;color:#625c7d;cursor:pointer}
+.mt-stop:hover{background:#ddd6f0;color:#201444}
+.mt-stop:focus-visible{outline:2px solid #ac1f2d;outline-offset:-2px}
+.mt-ig,.mt-band.is-stopped .mt-ip{display:none}
+.mt-band.is-stopped .mt-ig{display:block}
+@keyframes mt-move{to{transform:translateX(calc(-100% / 3))}}
+@media (max-width: 640px){.mt-list li{padding:15px 0;font-size:12px}.mt-list li::after{width:24px;margin:0 18px}}
+@media (prefers-reduced-motion: reduce){
+  .mt-vp{-webkit-mask-image:none;mask-image:none}
+  .mt-run{width:auto;animation:none}
+  .mt-list{flex-wrap:wrap;justify-content:center;width:100%;padding:12px 16px;row-gap:2px}
+  .mt-list[aria-hidden]{display:none}
+  .mt-list li{padding:6px 0}
+  .mt-list li:last-child::after{display:none}
+  .mt-stop{display:none}
+}
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.mt-band').forEach((band) => {
+    const btn = band.querySelector<HTMLButtonElement>('.mt-stop');
+    btn?.addEventListener('click', () => {
+      const stopped = band.classList.toggle('is-stopped');
+      btn.setAttribute('aria-pressed', String(stopped));
+      const label = stopped ? 'Kayan yazıyı başlat' : 'Kayan yazıyı durdur';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    });
+  });
+</script>
